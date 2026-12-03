@@ -6,6 +6,9 @@ let showingSelected = true;
 document.addEventListener('DOMContentLoaded', function() {
   // Load publications data
   loadPublications();
+
+  // Tabs
+  initTabs();
   
   // Initialize animation delays for sections
   const sections = document.querySelectorAll('section');
@@ -209,4 +212,28 @@ window.onclick = function(event) {
   if (event.target == modal) {
     closeModal();
   }
+}
+
+
+// ---- Tabs (hash-based, so each tab can be linked, e.g. index.html#teaching) ----
+const TAB_NAMES = ['about', 'research', 'teaching', 'leadership', 'beyond', 'contact'];
+
+function showTab(name) {
+  if (!TAB_NAMES.includes(name)) name = 'about';
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.classList.toggle('active', p.id === 'tab-' + name);
+  });
+  document.querySelectorAll('#tabs a').forEach(a => {
+    a.classList.toggle('active', a.dataset.tab === name);
+  });
+}
+
+function initTabs() {
+  const fromHash = () => showTab(location.hash.replace('#', ''));
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  // in-page links such as <a data-go="beyond">
+  document.querySelectorAll('[data-go]').forEach(a => {
+    a.addEventListener('click', () => showTab(a.dataset.go));
+  });
 }
