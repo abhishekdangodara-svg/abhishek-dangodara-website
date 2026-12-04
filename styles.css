@@ -580,3 +580,5 @@ strong {
 .filters button { font:inherit; font-size:0.85rem; padding:0.25rem 0.8rem; border:1px solid var(--border-color); background:transparent; color:var(--text-secondary); border-radius:999px; cursor:pointer; }
 .filters button.active { background:var(--accent-color); border-color:var(--accent-color); color:#fff; }
 .timeline-body img.trophy { display:block; width:140px; max-width:60%; margin-top:0.6rem; border-radius:6px; border:1px solid var(--border-color); cursor:pointer; }
+
+.dance-video { display:block; width:100%; max-width:640px; border-radius:8px; border:1px solid var(--border-color); margin-top:0.75rem; background:#000; }
