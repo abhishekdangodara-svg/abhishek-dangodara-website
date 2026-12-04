@@ -237,3 +237,16 @@ function initTabs() {
     a.addEventListener('click', () => showTab(a.dataset.go));
   });
 }
+
+// ---- Gallery filters ----
+document.addEventListener('DOMContentLoaded', function () {
+  const bar = document.getElementById('gallery-filters');
+  if (!bar) return;
+  bar.addEventListener('click', function (e) {
+    const b = e.target.closest('button'); if (!b) return;
+    bar.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.gallery-item').forEach(f => {
+      f.style.display = (b.dataset.filter === 'all' || f.dataset.cat === b.dataset.filter) ? '' : 'none';
+    });
+  });
+});
