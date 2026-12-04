@@ -582,3 +582,7 @@ strong {
 .timeline-body img.trophy { display:block; width:140px; max-width:60%; margin-top:0.6rem; border-radius:6px; border:1px solid var(--border-color); cursor:pointer; }
 
 .dance-video { display:block; width:100%; max-width:640px; border-radius:8px; border:1px solid var(--border-color); margin-top:0.75rem; background:#000; }
+
+.gallery-item, .dance-block { display:none; }
+.gallery-item.show { display:block; }
+.dance-block.show { display:block; }

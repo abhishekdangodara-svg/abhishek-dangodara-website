@@ -238,15 +238,16 @@ function initTabs() {
   });
 }
 
-// ---- Gallery filters ----
+// ---- Gallery filters (everything stays hidden until a topic is chosen; click it again to hide) ----
 document.addEventListener('DOMContentLoaded', function () {
   const bar = document.getElementById('gallery-filters');
   if (!bar) return;
   bar.addEventListener('click', function (e) {
     const b = e.target.closest('button'); if (!b) return;
-    bar.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
-    document.querySelectorAll('.gallery-item').forEach(f => {
-      f.style.display = (b.dataset.filter === 'all' || f.dataset.cat === b.dataset.filter) ? '' : 'none';
+    const turnOn = !b.classList.contains('active');
+    bar.querySelectorAll('button').forEach(x => x.classList.toggle('active', turnOn && x === b));
+    document.querySelectorAll('.gallery-item, .dance-block').forEach(f => {
+      f.classList.toggle('show', turnOn && f.dataset.cat === b.dataset.filter);
     });
   });
 });
